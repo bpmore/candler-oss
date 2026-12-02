@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /livewire
+Disallow: /storage/
+
+# Account and team pages also return noindex headers. Access controls protect private data.
+Sitemap: https://candler.app/sitemap.xml

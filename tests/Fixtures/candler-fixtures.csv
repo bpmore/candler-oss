@@ -1,0 +1,9 @@
+case_id,asset,ecosystem,slug,version,notes
+1,test-site-a,wp-plugin,wp-file-manager,6.8,KEV escalation
+2,test-site-b,wp-plugin,wp-file-manager,6.9,Upper bound for CVE-2020-25213
+3,test-site-a,wp-plugin,contact-form-7,5.3.1,Multiple findings on one component
+4,test-site-b,wp-plugin,contact-form-7,5.3.2,Fixed for one CVE but not clean
+5,test-site-a,wp-plugin,essential-addons-for-elementor-lite,5.7.1,Source disagreement on inclusive upper bound
+6,test-site-b,wp-plugin,essential-addons-for-elementor-lite,5.7.2,Fixed version
+7,test-site-c,wp-plugin,essential-addons-for-elementor-lite,REPLACE_WITH_LAST_5.3.x,Lower bound: set to the last 5.3.x release from the wordpress.org Advanced View version list
+8,statamic-a11y-gate,composer,n/a,n/a,No lockfile: must report not checked

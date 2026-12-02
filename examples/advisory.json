@@ -1,0 +1,24 @@
+{
+  "id": "fictional-candler-advisory-1",
+  "title": "Sample advisory for Example Widget",
+  "description": "Fictional record for the local Candler demo. It describes no real product or vulnerability.",
+  "cvss": {
+    "rating": "Medium",
+    "score": 5.3
+  },
+  "software": [
+    {
+      "type": "plugin",
+      "slug": "example-widget",
+      "name": "Example Widget",
+      "affected_versions": {
+        "< 2.0": {
+          "from_version": "*",
+          "from_inclusive": true,
+          "to_version": "2.0",
+          "to_inclusive": false
+        }
+      }
+    }
+  ]
+}

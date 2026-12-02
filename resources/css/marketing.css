@@ -1,0 +1,50 @@
+/* Public reference pages share the home page's fonts, colors, and spacing. */
+.public-navigation a { text-decoration:none; min-height:44px; display:inline-flex; align-items:center; }
+.public-navigation a:hover,.public-navigation a[aria-current] { text-decoration:underline; color:#285b3c; }
+.public-breadcrumbs { display:flex; gap:.7rem; flex-wrap:wrap; font-size:.8rem; color:#505c50; padding-top:2rem; }
+.public-breadcrumbs a { text-decoration:underline; }
+.public-document { padding-bottom:3rem; }
+.public-document-header { padding:2.5rem 0 2.8rem; border-bottom:3px solid #232923; }
+.public-document h1 { font-family:'IBM Plex Serif',Georgia,serif; font-size:clamp(2.5rem,5vw,4.5rem); line-height:1.12; font-weight:400; letter-spacing:-.045em; max-width:19ch; margin:1rem 0 1.5rem; overflow-wrap:anywhere; }
+.public-lead { font-size:clamp(1.05rem,1.4vw,1.25rem); max-width:55rem; color:#505c50; }
+.public-document h2 { font-family:'IBM Plex Serif',Georgia,serif; font-size:clamp(1.5rem,2.7vw,2.15rem); line-height:1.25; font-weight:400; letter-spacing:-.025em; }
+.public-document a { color:#285b3c; }
+.public-editorial { color:#505c50; font-size:.8rem; margin-top:1.2rem; max-width:65rem; }
+.public-notice { background:#edf0e7; border-left:3px solid #647e50; padding:1.2rem 1.5rem; margin:2rem 0 .5rem; max-width:65rem; }
+.public-content-section { display:grid; grid-template-columns:minmax(12rem,.85fr) minmax(0,1.5fr); gap:1rem 3rem; padding:2.25rem 0; border-bottom:1px solid #b4bcad; }
+.public-prose { max-width:68ch; color:#505c50; }
+.public-prose p + p { margin-top:1rem; }
+.public-prose ul,.public-sources ul { list-style:disc; padding-left:1.2rem; margin-top:1rem; }
+.public-prose li + li,.public-sources li + li { margin-top:.5rem; }
+.public-status { grid-column:1/-1; font-size:.7rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:#285b3c; }
+.public-roadmap .public-content-section { padding:2.5rem 0; }
+.public-comparison { margin:2.5rem 0 1rem; }
+.public-table-scroll { overflow-x:auto; margin-top:1.5rem; }
+.public-table-scroll:focus-visible { outline:3px solid #9e4e12; outline-offset:3px; }
+.public-comparison table { border-collapse:collapse; width:100%; min-width:38rem; font-size:.9rem; text-align:left; }
+.public-comparison th,.public-comparison td { padding:1.1rem; vertical-align:top; border-bottom:1px solid #b4bcad; }
+.public-comparison thead { background:#edf0e7; }
+.public-comparison tbody th { width:22%; font-weight:600; }
+.public-comparison td { width:39%; color:#505c50; }
+.public-comparison-links { margin-top:1rem; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 3rem; }
+.public-comparison-links section { padding:2rem 0; border-bottom:1px solid #b4bcad; }
+.public-comparison-links h2 { font-size:1.55rem; }
+.public-comparison-links a { text-decoration:underline; }
+.public-comparison-links p { color:#505c50; margin-top:1rem; max-width:60ch; }
+.public-faq,.public-sources,.public-related { margin-top:2.5rem; }
+.public-faq details { border-bottom:1px solid #b4bcad; padding:1.2rem 0; max-width:65rem; }
+.public-faq summary { cursor:pointer; font-weight:600; }
+.public-faq summary:focus-visible { outline:3px solid #9e4e12; outline-offset:4px; }
+.public-faq p { color:#505c50; max-width:70ch; margin-top:1rem; }
+.public-sources { background:#edf0e7; padding:1.5rem; font-size:.85rem; }
+.public-sources h2,.public-related h2 { font-size:1.3rem; margin-bottom:1rem; }
+.public-sources p { color:#505c50; max-width:75ch; }
+.public-sources a,.public-related a { text-decoration:underline; }
+.public-related nav { display:flex; gap:.75rem 1.5rem; flex-wrap:wrap; }
+.public-related a { min-height:44px; display:inline-flex; align-items:center; font-size:.9rem; }
+.public-footer { padding-top:2.5rem; }
+.public-footer-brand { font-weight:600; font-size:1.1rem; text-decoration:none !important; color:#232923; }
+.public-footer nav { display:flex; flex-wrap:wrap; gap:.3rem 1.3rem; }
+.public-stage { flex-basis:100%; border-top:1px solid #b4bcad; padding-top:1rem; }
+@media(max-width:1100px) { .home-header { flex-wrap:wrap; } .home-header .public-navigation { order:3; flex-basis:100%; justify-content:flex-start; gap:1.8rem; } }
+@media(max-width:700px) { .public-content-section { grid-template-columns:1fr; gap:1rem; } .public-comparison-links { grid-template-columns:1fr; } .public-document-header { padding:2rem 0; } .public-footer nav { flex-basis:100%; } }

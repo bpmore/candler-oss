@@ -1,0 +1,100 @@
+{
+  "description": "Expected matcher results for candler-fixtures.csv. Expected values come from NVD and vendor advisories. If the Wordfence feed disagrees on any case, record which source was right in source_disagreement.",
+  "pass_rule": "Every must_match CVE must be found (a miss is a blocker). No must_not_match CVE may be found. Other findings are allowed unless the case says clean_allowed is false.",
+  "cases": [
+    {
+      "case_id": 1,
+      "slug": "wp-file-manager",
+      "version": "6.8",
+      "must_match": ["CVE-2020-25213"],
+      "must_not_match": [],
+      "kev_expected": ["CVE-2020-25213"],
+      "alert_expected": "immediate",
+      "clean_allowed": false,
+      "basis": "NVD: affects versions before 6.9. CISA KEV: added 2021-11-03.",
+      "source_disagreement": null
+    },
+    {
+      "case_id": 2,
+      "slug": "wp-file-manager",
+      "version": "6.9",
+      "must_match": [],
+      "must_not_match": ["CVE-2020-25213"],
+      "kev_expected": [],
+      "alert_expected": "depends on other findings",
+      "clean_allowed": true,
+      "basis": "Fixed in 6.9. A separate public shell-upload exploit is listed for 6.9, so another finding here is acceptable and expected.",
+      "source_disagreement": null
+    },
+    {
+      "case_id": 3,
+      "slug": "contact-form-7",
+      "version": "5.3.1",
+      "must_match": ["CVE-2020-35489", "CVE-2023-6449", "CVE-2024-2242"],
+      "must_not_match": [],
+      "kev_expected": [],
+      "alert_expected": "per team threshold",
+      "clean_allowed": false,
+      "basis": "CVE-2020-35489 fixed in 5.3.2; CVE-2023-6449 affects through 5.8.3; CVE-2024-2242 affects through 5.9. Expect several more findings beyond these three.",
+      "source_disagreement": null
+    },
+    {
+      "case_id": 4,
+      "slug": "contact-form-7",
+      "version": "5.3.2",
+      "must_match": ["CVE-2023-6449", "CVE-2024-2242"],
+      "must_not_match": ["CVE-2020-35489"],
+      "kev_expected": [],
+      "alert_expected": "per team threshold",
+      "clean_allowed": false,
+      "basis": "Fixed for CVE-2020-35489, still inside later affected ranges.",
+      "source_disagreement": null
+    },
+    {
+      "case_id": 5,
+      "slug": "essential-addons-for-elementor-lite",
+      "version": "5.7.1",
+      "must_match": ["CVE-2023-32243"],
+      "must_not_match": [],
+      "kev_expected": [],
+      "alert_expected": "per team threshold",
+      "clean_allowed": false,
+      "basis": "Vendor and Patchstack: affects 5.4.0 through 5.7.1, fixed in 5.7.2. One rendering of NVD CPE data lists 5.7.1 as excluded. Treat the vendor range as correct.",
+      "source_disagreement": "NVD CPE upper bound (excluding 5.7.1) vs vendor advisory (including 5.7.1)"
+    },
+    {
+      "case_id": 6,
+      "slug": "essential-addons-for-elementor-lite",
+      "version": "5.7.2",
+      "must_match": [],
+      "must_not_match": ["CVE-2023-32243"],
+      "kev_expected": [],
+      "alert_expected": "depends on other findings",
+      "clean_allowed": true,
+      "basis": "Fixed version, released 2023-05-11.",
+      "source_disagreement": null
+    },
+    {
+      "case_id": 7,
+      "slug": "essential-addons-for-elementor-lite",
+      "version": "REPLACE_WITH_LAST_5.3.x",
+      "must_match": [],
+      "must_not_match": ["CVE-2023-32243"],
+      "kev_expected": [],
+      "alert_expected": "depends on other findings",
+      "clean_allowed": true,
+      "basis": "Introduced in 5.4.0, so any 5.3.x release is outside the range. Other CVEs may still match.",
+      "source_disagreement": null
+    },
+    {
+      "case_id": 8,
+      "asset": "statamic-a11y-gate",
+      "expected_status": "not_checked",
+      "expected_reason": "no lockfile",
+      "must_match": [],
+      "must_not_match": [],
+      "clean_allowed": false,
+      "basis": "Repo commits composer.json but not composer.lock. The asset must never display as clean."
+    }
+  ]
+}

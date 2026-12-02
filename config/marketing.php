@@ -1,0 +1,105 @@
+<?php
+
+// Public product facts only. Never add customer data, credentials, or internal evidence here.
+return [
+    'reviewed_on' => '2026-10-29',
+    'status_summary' => 'V1 limited pilot. Dependabot read-only preview available.',
+    'pages' => [
+        'home' => [
+            'path' => '/', 'title' => 'WordPress & GitHub vulnerability tracking | Candler',
+            'heading' => 'Know what runs. See what needs attention.',
+            'description' => 'Track WordPress plugins and GitHub dependencies, review known vulnerabilities, and send your team clear alerts with Candler.',
+            'summary' => 'Candler gives teams a shared inventory of WordPress plugins and GitHub dependencies, checks exact versions against known vulnerability records, and keeps findings, decisions, and alerts together.',
+            'sections' => [
+                ['heading' => 'Bring your software', 'paragraphs' => ['Add WordPress sites and plugin versions manually or by CSV. Connect selected GitHub repositories to import dependencies from root composer.lock and package-lock.json files. Adding a site URL alone does not discover its installed plugins.']],
+                ['heading' => 'Review known risk', 'paragraphs' => ['Wordfence supplies WordPress vulnerability records. OSV checks supported package versions. CISA Known Exploited Vulnerabilities (KEV) data identifies findings linked to known exploitation. Review source records and reported fixed versions before choosing an upgrade.']],
+                ['heading' => 'Act as a team', 'paragraphs' => ['Send test messages and finding alerts through email, Slack, and Microsoft Teams. Acknowledge findings, ignore them with a reason, or reopen them. Keep a record as software and decisions change.']],
+                ['heading' => 'Understand the limits', 'paragraphs' => ['A clean check means no known match in the checked source. It does not prove software is safe. Missing exact versions, unsupported inputs, failed checks, and missing lockfiles stay visible. GitHub access is read-only and repository code is not run. V1 is a limited pilot. A Dependabot read-only preview is available for selected repositories; other integrations remain planned.']],
+            ],
+        ],
+        'roadmap' => [
+            'path' => '/roadmap', 'title' => 'Candler roadmap | V1 checks and V2 integrations',
+            'heading' => 'A clearer view. One step at a time.',
+            'eyebrow' => 'Candler / Roadmap',
+            'description' => 'See the limited V1 pilot, the available Dependabot read-only preview, and planned integrations. Future features have no promised release dates.',
+            'summary' => 'The limited V1 pilot is running, and the Dependabot read-only preview is available. Next work will extend review and alerts while preserving source details and keeping disagreements visible.',
+            'notice' => 'Available features are labelled below. Remaining work is planned, not promised. Order and scope may change. No release dates are committed.',
+            'sections' => [
+                ['status' => 'Now / V1 limited pilot', 'heading' => 'Keep the foundation clear', 'paragraphs' => ['V1 brings together WordPress inventories, selected GitHub lockfiles, known vulnerability checks, team decisions, audit history, and email, Slack, and Teams alerts. The limited pilot keeps recovery and accessibility limits visible.'], 'items' => ['Keep source freshness and failed checks visible.', 'Continue broader accessibility and recovery verification.', 'Review pilot evidence before expanding the release.']],
+                ['status' => 'Available / V2.0 preview', 'heading' => 'Dependabot read-only preview', 'paragraphs' => ['Read Dependabot reports from explicitly selected repositories after the owner approves Dependabot alerts read access. Keep original report evidence, GitHub state, and source links separate from Candler decisions. The preview sends no alerts.'], 'items' => ['Compare related root-package findings without merging source records.', 'Keep nested manifests, unknown versions, and ambiguous matches visible.', 'Choose manual refresh or opt in to automatic refresh per repository.']],
+                ['status' => 'Next / V2.0 work in progress', 'heading' => 'Extend review without duplicate alerts', 'paragraphs' => ['Build on the read-only preview with carefully defined shared finding identities and notification rules. Imported reports do not currently create Candler finding alerts or change matched/clean counts.'], 'items' => ['Preserve source disagreements and separate review decisions.', 'Verify reconnect, failure recovery, and scheduled operation.', 'Test alert identities before enabling provider-report notifications.']],
+                ['status' => 'Later / Proposed V2.1', 'heading' => 'Add a second WordPress source', 'paragraphs' => ['Evaluate Patchstack as an additional source of WordPress vulnerability records or findings from a connected account. Access, permitted use, and cost must be confirmed before implementation.'], 'items' => ['Compare source version ranges and identifiers.', 'Preserve conflicting reports instead of silently choosing one.', 'Test changes, withdrawals, and repeat-alert prevention.']],
+                ['status' => 'Later / Proposed V2.2', 'heading' => 'Bring in broader software inventories', 'paragraphs' => ['Evaluate a read-only connection to an existing OWASP Dependency-Track installation. Its software component inventories could broaden Candler’s view beyond the lockfiles supported in V1.'], 'items' => ['Map only the projects the team chooses.', 'Retain component identity, project version, and source evidence.', 'Keep an incomplete import separate from a clean check.']],
+                ['status' => 'Conditional / Proposed V2.3', 'heading' => 'Connect existing Snyk accounts', 'paragraphs' => ['Evaluate importing findings for teams that already have the required Snyk access. Current Snyk documentation requires an Enterprise plan for API access. This is conditional on a suitable account and a useful customer need.'], 'items' => ['Use a dedicated service account and the correct service region.', 'Start with software dependency findings, not every Snyk product.', 'Apply the same grouping, privacy, and alert checks as other sources.']],
+                ['status' => 'Research / No committed scope', 'heading' => 'Explore Wordfence Central', 'paragraphs' => ['Candler already uses Wordfence vulnerability data. Importing a customer’s Wordfence Central site findings would be a different integration. We will first check whether a supported, authorized integration is available. No Central connector is promised.']],
+                ['heading' => 'What will not change', 'paragraphs' => ['Candler is a record of known risk and team decisions. It will continue to show the source, checked version, coverage limits, and freshness of a result. A planned connector is not a claim of partnership, complete coverage, or automatic protection.']],
+            ],
+        ],
+        'how-it-works' => [
+            'path' => '/how-it-works', 'title' => 'How Candler works | Software vulnerability monitoring',
+            'heading' => 'From software inventory to a useful next step.',
+            'eyebrow' => 'Candler / How it works',
+            'description' => 'Learn how Candler checks WordPress plugins and GitHub lockfiles, groups known findings, tracks team decisions, and sends vulnerability alerts.',
+            'summary' => 'Candler checks the software versions you provide against known vulnerability records. It turns those results into a shared team inventory, findings to review, and alerts to your chosen destinations.',
+            'sections' => [
+                ['heading' => '1. Add an inventory you can identify', 'paragraphs' => ['For WordPress, create a site and add plugin slugs and exact versions manually or through CSV. A site address is a label for the inventory, not a remote scan that discovers plugins.', 'For GitHub, authorize selected repositories and add them to your team. V1 imports root composer.lock and package-lock.json files from the default branch. Nested lockfiles, other lockfile formats, and version ranges in manifests are outside this import’s coverage.']],
+                ['heading' => '2. Check exact versions against known records', 'paragraphs' => ['WordPress checks use Wordfence records. Supported package checks use OSV. CISA’s Known Exploited Vulnerabilities catalog adds context about known exploitation when identifiers match.', 'The source’s affected ranges, identifiers, severity, and reported fixed versions remain available for review. A reported fix for one advisory may not fix every finding affecting that component.']],
+                ['heading' => '3. Read matched, clean, and not checked correctly', 'paragraphs' => ['Matched means a component has a known vulnerability match. Clean means no known match in the source checked. Not checked means Candler lacks a completed, supported check, for example because an exact version or lockfile is missing.', 'These counts describe components, not the number of advisories. A single component can have several findings. A failed check does not turn an earlier affected component into a clean one.']],
+                ['heading' => '4. Make a review decision', 'paragraphs' => ['Findings can be acknowledged, ignored with a reason, or reopened. Candler keeps the change history. Acknowledging a finding records a decision; it does not fix the software.', 'A later successful check can resolve a finding when the updated or removed component is no longer affected. The record remains available rather than disappearing from history.']],
+                ['heading' => '5. Choose where the team hears about changes', 'paragraphs' => ['Configure email, Slack, or Microsoft Teams destinations and confirm arrival with a test. Rules control the minimum severity and whether ordinary new findings send immediately or in a daily summary.', 'A finding newly linked to CISA KEV sends an immediate escalation, bypassing ordinary timing and severity rules. Repeat scans do not intentionally resend the same discovery alert. Adding a destination does not automatically replay all older findings.']],
+            ],
+            'faq' => [
+                ['question' => 'Does Candler fix vulnerabilities?', 'answer' => 'No. Candler provides findings, source references, reported fixes, and a review workflow. Your team chooses, tests, and applies software updates.'],
+                ['question' => 'Does Candler run code from my repository?', 'answer' => 'No. The V1 GitHub connection reads supported root lockfiles. It does not install dependencies or execute repository code.'],
+                ['question' => 'Does a clean result mean my site is safe?', 'answer' => 'No. It means no known match was found in the checked source for that component and version. Unknown flaws and coverage gaps can remain.'],
+                ['question' => 'Are Dependabot, Patchstack, Snyk, or Dependency-Track connected?', 'answer' => 'Dependabot has an optional read-only preview for selected repositories with owner-approved access. It preserves provider reports and offers comparison links; it does not send Candler alerts. Patchstack, Snyk, and Dependency-Track remain planned. Wordfence Central is separate from the existing vulnerability feed.'],
+            ],
+        ],
+        'security' => [
+            'path' => '/security', 'title' => 'Candler security and coverage | Access and data handling',
+            'heading' => 'Clear boundaries. Visible limits.',
+            'eyebrow' => 'Candler / Security & coverage',
+            'description' => 'Understand Candler’s read-only GitHub access, team access controls, secret handling, vulnerability sources, and limits of coverage.',
+            'summary' => 'Candler handles private software inventories and security findings. Its design keeps access scoped to teams, limits GitHub permissions, and makes incomplete checks visible. V1 is a limited pilot, with a separate read-only Dependabot preview.',
+            'sections' => [
+                ['heading' => 'Read-only GitHub access', 'paragraphs' => ['The V1 GitHub App requests read access to repository contents and metadata. You choose which repositories the App can access. Candler reads supported root lockfiles without running repository code.', 'The optional Dependabot preview requires separate owner-approved Dependabot alerts read access. Repository selection still applies. Its imported reports remain separate from local finding decisions and send no Candler alerts.']],
+                ['heading' => 'Team access and account protection', 'paragraphs' => ['Owners, admins, members, and viewers have different permissions. Inventory, findings, and alert destinations belong to a team. Owner accounts require confirmed two-factor authentication.', 'These are product controls, not a claim of certification or an independent security audit. Final production and accessibility checks are still in progress.']],
+                ['heading' => 'Sensitive connection details', 'paragraphs' => ['Stored alert webhook settings and selected integration credentials are encrypted by the application. GitHub’s private key is configured in non-public server storage. Logging filters are designed to redact credentials and secret links.', 'Email, Slack, and Teams deliveries send alert content to the destination your team configures. Consider who can read that destination before adding it. Candler cannot control a recipient’s retention or onward sharing.']],
+                ['heading' => 'What the checks cover', 'paragraphs' => ['V1 checks supplied WordPress plugin versions and dependencies imported from root composer.lock and package-lock.json files. Wordfence and OSV provide vulnerability records, with CISA KEV used for known-exploitation context.', 'Candler is not a firewall, malware removal service, penetration test, or proof of exploitability in your application. It does not automatically discover WordPress plugins from a URL.']],
+                ['heading' => 'Freshness and failed checks', 'paragraphs' => ['Source freshness and scan status matter. A failed, unsupported, or incomplete check stays visible as a gap. Earlier findings can remain in history while their current applicability is unknown.', 'A clean result means only that no known match was found in the checked source. Continue to use software updates, backups, access controls, and other security practices appropriate to your systems.']],
+            ],
+        ],
+        'data-sources' => [
+            'path' => '/data-sources', 'title' => 'Candler data sources and licenses | Source evidence',
+            'heading' => 'Know where each finding comes from.',
+            'eyebrow' => 'Candler / Data sources & licenses',
+            'description' => 'See how Candler uses Wordfence, OSV, CISA KEV and the optional GitHub Dependabot preview, preserves source notices, and links original records.',
+            'summary' => 'Candler brings source records into a team review workflow. The original providers retain their notices and terms. This page explains the sources; the notices supplied with each record appear alongside that record and in finding alerts.',
+            'sections' => [
+                ['heading' => 'Wordfence Intelligence', 'paragraphs' => ['WordPress vulnerability checks use the Wordfence Intelligence V3 production feed. Wordfence documents free personal and commercial use subject to its terms. Access requires an account and a private API key.', 'Candler preserves the copyright designations and full license text supplied in each record, including Defiant and MITRE notices when present. Finding details and finding alerts include these notices and a link to the original Wordfence record. A missing notice is shown as missing, not replaced with an invented license.']],
+                ['heading' => 'OSV and its original sources', 'paragraphs' => ['Supported package versions are checked through OSV, an aggregator of vulnerability databases using the OpenSSF vulnerability format. Each finding retains its source identifier and links to its OSV record and available references.', 'Source datasets may have their own terms. Candler does not claim that all OSV records share one license. Any copyright and license notices supplied in the imported record are kept with it. Follow the original record and its references when reviewing reuse terms.']],
+                ['heading' => 'CISA Known Exploited Vulnerabilities', 'paragraphs' => ['Candler uses the CISA Known Exploited Vulnerabilities catalog to flag matched identifiers that CISA lists as known exploited. Finding details show linked catalog entries when available.', 'A KEV flag adds known-exploitation context. It does not prove that a particular site has been attacked, and the absence of a KEV flag does not prove safety.']],
+                ['heading' => 'GitHub Dependabot preview', 'paragraphs' => ['With owner-approved read access, the optional preview imports reports from selected repositories. Original identifiers, GitHub state, manifest evidence, timestamps, and source links stay with each report. Sensitive stored evidence is encrypted.', 'These reports are separate from local exact-version checks and finding decisions. Comparison links do not merge source records. The preview sends no alerts. Follow original source records and provider terms when reviewing the data.']],
+                ['heading' => 'Source notices travel with the finding', 'paragraphs' => ['Finding pages show readable source credits, available source links, and complete supplied license notices. Email, Slack and Microsoft Teams finding alerts include these notices too. Notices are not shortened to fit a message.', 'If a complete alert exceeds a destination limit, delivery is marked failed before that message is sent. Review the finding and delivery history in Candler. A destination test has no real finding or vulnerability data and therefore carries no record notice.']],
+                ['heading' => 'Independent records, visible limits', 'paragraphs' => ['Source names identify where data comes from. They do not imply endorsement, partnership, certification, or complete security coverage.', 'A source may update or withdraw a record, and different sources may disagree. Keep the original evidence in view when choosing and testing a software update. This page is not a privacy policy or a replacement for the providers’ terms.']],
+            ],
+            'sources' => [
+                ['label' => 'Wordfence V3 feed documentation', 'url' => 'https://www.wordfence.com/help/wordfence-intelligence/v3-accessing-and-consuming-the-vulnerability-data-feed/'],
+                ['label' => 'Wordfence Intelligence terms and conditions', 'url' => 'https://www.wordfence.com/wordfence-intelligence-terms-and-conditions/'],
+                ['label' => 'CVE Program terms of use for supplied MITRE notices', 'url' => 'https://www.cve.org/Legal/TermsOfUse'],
+                ['label' => 'OSV documentation and source databases', 'url' => 'https://google.github.io/osv.dev/'],
+                ['label' => 'CISA Known Exploited Vulnerabilities catalog', 'url' => 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog'],
+            ],
+        ],
+        'compare' => [
+            'path' => '/compare', 'title' => 'Compare Candler with other vulnerability tools',
+            'heading' => 'Find the right tool for your team.',
+            'eyebrow' => 'Candler / Comparisons',
+            'description' => 'Compare Candler with Dependabot, Snyk, Patchstack, Wordfence Central, and OWASP Dependency-Track. Review strengths, limits, and planned integrations.',
+            'summary' => 'Candler focuses on a shared review workflow for teams managing WordPress plugins and selected GitHub dependencies. Other tools offer different strengths, including repository-native alerts, WordPress protection, and broader software analysis.',
+            'sections' => [
+                ['heading' => 'Compare the job you need done', 'paragraphs' => ['Start with your inventory: WordPress sites, GitHub projects, or a broader software portfolio. Then consider whether you need alerts, active protection, developer fixes, or a record of team decisions.', 'These comparisons cover Candler’s current scope, including the limited Dependabot preview, and the cited vendors’ public documentation. They are not hands-on performance benchmarks. Other proposed integrations are identified as planned.']],
+            ],
+        ],
+    ],
+];

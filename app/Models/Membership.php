@@ -1,0 +1,85 @@
+<?php
+
+namespace App\Models;
+
+use App\Enums\TeamRole;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\Pivot;
+use Illuminate\Support\Carbon;
+
+/**
+ * @property int $id
+ * @property int $team_id
+ * @property int $user_id
+ * @property TeamRole $role
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property-read Team $team
+ * @property-read User $user
+ */
+#[Fillable(['team_id', 'user_id', 'role'])]
+class Membership extends Pivot
+{
+    protected static function booted(): void
+    {
+        static::saved(function (Membership $membership) {
+            if ($membership->role === TeamRole::Owner) {
+                $membership->team()->update(['owner_id' => $membership->user_id]);
+            }
+        });
+        static::created(fn (Membership $membership) => AuditLog::record($membership->team_id, 'member.add', $membership, ['user_id' => $membership->user_id, 'role' => $membership->role->value]));
+        static::updated(function (Membership $membership) {
+            if ($membership->wasChanged('role')) {
+                AuditLog::record($membership->team_id, 'member.role_change', $membership, ['user_id' => $membership->user_id, 'role' => $membership->role->value]);
+            }
+        });
+        static::deleted(fn (Membership $membership) => AuditLog::record($membership->team_id, 'member.remove', $membership, ['user_id' => $membership->user_id]));
+    }
+
+    /**
+     * The table associated with the model.
+     *
+     * @var string
+     */
+    protected $table = 'team_user';
+
+    /**
+     * Indicates if the IDs are auto-incrementing.
+     *
+     * @var bool
+     */
+    public $incrementing = true;
+
+    /**
+     * Get the team that the membership belongs to.
+     *
+     * @return BelongsTo<Team, $this>
+     */
+    public function team(): BelongsTo
+    {
+        return $this->belongsTo(Team::class);
+    }
+
+    /**
+     * Get the user that belongs to this membership.
+     *
+     * @return BelongsTo<User, $this>
+     */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'role' => TeamRole::class,
+        ];
+    }
+}
